@@ -92,6 +92,8 @@ h4,
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 5%;
+  width: 100%;
+  max-width: 100%;
 }
 
 .flex-between {
@@ -110,6 +112,8 @@ h4,
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 2rem;
+  width: 100%;
+  max-width: 100%;
 }
 
 /* Custom Scrollbar */
@@ -174,4 +178,35 @@ h4,
 
 .btn-outline:hover {
   background: rgba(255, 255, 255, 0.1);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 60px;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .grid-catalog {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  h1, h2, h3 {
+    letter-spacing: 0;
+  }
+
+  button, a, input {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid-catalog {
+    grid-template-columns: 1fr;
+  }
 }

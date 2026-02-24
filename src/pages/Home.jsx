@@ -30,24 +30,25 @@ const Home = () => {
     const { addToCart } = useCart();
 
     return (
-        <div style={{ paddingTop: 'var(--nav-height)' }}>
+        <div style={{ paddingTop: 'var(--nav-height)', overflowX: 'hidden' }}>
             {/* Hero Section */}
             <section style={{
-                height: '90vh',
+                minHeight: '80vh',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 position: 'relative',
-                overflow: 'hidden'
+                overflow: 'hidden',
+                padding: '2rem 1rem'
             }}>
-                <div className="container" style={{ textAlign: 'center', zIndex: 1 }}>
+                <div className="container" style={{ textAlign: 'center', zIndex: 1, maxWidth: '100%' }}>
                     <motion.h1
                         initial={{ opacity: 0, y: 100, filter: 'blur(20px)' }}
                         animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                         transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
                         className="text-heading text-gradient"
                         style={{
-                            fontSize: 'clamp(4rem, 10vw, 8rem)',
+                            fontSize: 'clamp(2.5rem, 8vw, 8rem)',
                             lineHeight: 1,
                             marginBottom: '1rem',
                             letterSpacing: '-2px'
@@ -61,10 +62,10 @@ const Home = () => {
                         animate={{ opacity: 1, filter: 'blur(0px)' }}
                         transition={{ duration: 1, delay: 0.4 }}
                         style={{
-                            fontSize: '1.2rem',
+                            fontSize: '1rem',
                             color: 'var(--text-secondary)',
                             maxWidth: '600px',
-                            margin: '0 auto 3rem auto'
+                            margin: '0 auto 2rem auto'
                         }}
                     >
                         Exclusive streetwear for the bold. Step into the future with Teen Trashers' newest collection.
@@ -85,14 +86,14 @@ const Home = () => {
             </section>
 
             {/* Catalog Section */}
-            <section id="catalog" className="container" style={{ padding: '5rem 5% 10rem 5%' }}>
+            <section id="catalog" className="container" style={{ padding: '3rem 1rem 5rem 1rem', maxWidth: '100%' }}>
                 <motion.div
                     initial={{ opacity: 0, x: -50 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, margin: '-100px' }}
                     transition={{ duration: 0.8 }}
                 >
-                    <h2 className="text-heading" style={{ fontSize: '3rem', marginBottom: '3rem' }}>
+                    <h2 className="text-heading" style={{ fontSize: '1.75rem', marginBottom: '1.5rem' }}>
                         LATEST <span className="text-gradient">DROPS</span>
                     </h2>
                 </motion.div>
@@ -115,11 +116,12 @@ const Home = () => {
                             }}
                             className="glass-panel"
                             style={{
-                                padding: '1.5rem',
+                                padding: '1rem',
                                 borderRadius: '16px',
                                 transition: 'border-color 0.3s ease, box-shadow 0.3s ease',
                                 display: 'flex',
-                                flexDirection: 'column'
+                                flexDirection: 'column',
+                                maxWidth: '100%'
                             }}
                         >
                             <div style={{
@@ -127,7 +129,7 @@ const Home = () => {
                                 aspectRatio: '3/4',
                                 borderRadius: '12px',
                                 overflow: 'hidden',
-                                marginBottom: '1.5rem',
+                                marginBottom: '1rem',
                                 background: 'rgba(0,0,0,0.02)'
                             }}>
                                 <motion.img
@@ -140,10 +142,10 @@ const Home = () => {
                                 />
                             </div>
 
-                            <div className="flex-between" style={{ marginTop: 'auto' }}>
-                                <div onClick={() => window.location.href = `/product/${product.id}`} style={{ cursor: 'pointer' }}>
-                                    <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>{product.name}</h3>
-                                    <p className="text-gradient" style={{ fontSize: '1.1rem', fontWeight: 'bold' }}>${product.price.toFixed(2)}</p>
+                            <div className="flex-between" style={{ marginTop: 'auto', flexWrap: 'wrap', gap: '0.5rem' }}>
+                                <div onClick={() => window.location.href = `/product/${product.id}`} style={{ cursor: 'pointer', flex: '1 1 auto' }}>
+                                    <h3 style={{ fontSize: '1rem', marginBottom: '0.25rem' }}>{product.name}</h3>
+                                    <p className="text-gradient" style={{ fontSize: '1rem', fontWeight: 'bold' }}>${product.price.toFixed(2)}</p>
                                 </div>
 
                                 <motion.button
@@ -152,14 +154,15 @@ const Home = () => {
                                     onClick={() => addToCart(product)}
                                     className="glass-panel flex-center"
                                     style={{
-                                        width: '45px',
-                                        height: '45px',
+                                        width: '40px',
+                                        height: '40px',
                                         borderRadius: '50%',
                                         color: 'white',
-                                        border: '1px solid var(--glass-border)'
+                                        border: '1px solid var(--glass-border)',
+                                        flexShrink: 0
                                     }}
                                 >
-                                    <ShoppingCart size={20} />
+                                    <ShoppingCart size={18} />
                                 </motion.button>
                             </div>
                         </motion.div>

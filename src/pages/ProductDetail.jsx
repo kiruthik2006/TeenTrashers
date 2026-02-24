@@ -28,18 +28,18 @@ const ProductDetail = () => {
     if (!product) return null;
 
     return (
-        <div style={{ paddingTop: 'calc(var(--nav-height) + 2rem)', minHeight: '100vh' }}>
-            <div className="container" style={{ paddingBottom: '5rem' }}>
+        <div style={{ paddingTop: 'calc(var(--nav-height) + 1rem)', minHeight: '100vh' }}>
+            <div className="container" style={{ paddingBottom: '3rem' }}>
 
                 <button
                     onClick={() => navigate('/shop')}
-                    style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '2rem', color: 'var(--text-secondary)' }}
+                    style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '1.5rem', color: 'var(--text-secondary)' }}
                 >
                     <ArrowLeft size={20} />
                     <span style={{ fontWeight: 600 }}>BACK TO SHOP</span>
                 </button>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '4rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '1.5rem' }}>
 
                     {/* Image Section */}
                     <motion.div
@@ -47,12 +47,12 @@ const ProductDetail = () => {
                         animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
                         transition={{ duration: 0.6 }}
                         className="glass-panel"
-                        style={{ padding: '1rem', borderRadius: '16px' }}
+                        style={{ padding: '0.5rem', borderRadius: '16px', overflow: 'hidden' }}
                     >
                         <img
                             src={product.image}
                             alt={product.name}
-                            style={{ width: '100%', height: 'auto', borderRadius: '8px', objectFit: 'cover', aspectRatio: '3/4' }}
+                            style={{ width: '100%', height: 'auto', borderRadius: '8px', objectFit: 'cover', aspectRatio: '3/4', maxWidth: '100%' }}
                         />
                     </motion.div>
 
@@ -61,47 +61,47 @@ const ProductDetail = () => {
                         initial={{ opacity: 0, x: 50, filter: 'blur(10px)' }}
                         animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
                         transition={{ duration: 0.6, delay: 0.2 }}
-                        style={{ display: 'flex', flexDirection: 'column' }}
+                        style={{ display: 'flex', flexDirection: 'column', maxWidth: '100%' }}
                     >
-                        <h1 className="text-heading" style={{ fontSize: '3.5rem', lineHeight: 1, marginBottom: '0.5rem' }}>
+                        <h1 className="text-heading" style={{ fontSize: '1.75rem', lineHeight: 1, marginBottom: '0.5rem', wordBreak: 'break-word' }}>
                             {product.name}
                         </h1>
-                        <p className="text-gradient" style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '2rem' }}>
+                        <p className="text-gradient" style={{ fontSize: '1.2rem', fontWeight: 'bold', marginBottom: '1rem' }}>
                             ${product.price.toFixed(2)}
                         </p>
 
-                        <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', lineHeight: 1.6, marginBottom: '2rem' }}>
+                        <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '1rem' }}>
                             {product.description}
                         </p>
 
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '3rem' }}>
-                            <div style={{ display: 'flex', gap: '10px' }}>
-                                <span style={{ fontWeight: 600, width: '100px' }}>Fit:</span>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '1.5rem' }}>
+                            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                                <span style={{ fontWeight: 600, minWidth: '70px' }}>Fit:</span>
                                 <span style={{ color: 'var(--text-secondary)' }}>{product.fit}</span>
                             </div>
-                            <div style={{ display: 'flex', gap: '10px' }}>
-                                <span style={{ fontWeight: 600, width: '100px' }}>Material:</span>
+                            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                                <span style={{ fontWeight: 600, minWidth: '70px' }}>Material:</span>
                                 <span style={{ color: 'var(--text-secondary)' }}>{product.material}</span>
                             </div>
-                            <div style={{ display: 'flex', gap: '10px' }}>
-                                <span style={{ fontWeight: 600, width: '100px' }}>Care:</span>
+                            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                                <span style={{ fontWeight: 600, minWidth: '70px' }}>Care:</span>
                                 <span style={{ color: 'var(--text-secondary)' }}>{product.care}</span>
                             </div>
                         </div>
 
-                        <div style={{ marginBottom: '2rem' }}>
-                            <div className="flex-between" style={{ marginBottom: '1rem' }}>
+                        <div style={{ marginBottom: '1.5rem' }}>
+                            <div className="flex-between" style={{ marginBottom: '0.75rem' }}>
                                 <span style={{ fontWeight: 600 }}>SELECT SIZE</span>
-                                <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', textDecoration: 'underline', cursor: 'pointer' }}>Size Guide</span>
+                                <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', textDecoration: 'underline', cursor: 'pointer' }}>Size Guide</span>
                             </div>
-                            <div style={{ display: 'flex', gap: '10px' }}>
+                            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                                 {SIZES.map(size => (
                                     <button
                                         key={size}
                                         onClick={() => setSelectedSize(size)}
                                         style={{
-                                            width: '50px',
-                                            height: '50px',
+                                            minWidth: '45px',
+                                            height: '45px',
                                             display: 'flex',
                                             alignItems: 'center',
                                             justifyContent: 'center',
@@ -122,20 +122,20 @@ const ProductDetail = () => {
                         <button
                             className="btn-primary"
                             onClick={() => addToCart({ ...product, size: selectedSize, id: `${product.id}-${selectedSize}` })}
-                            style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px', padding: '16px', fontSize: '1.1rem' }}
+                            style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px', padding: '14px', fontSize: '1rem' }}
                         >
                             <ShoppingBag size={20} />
                             ADD TO CART - ${product.price.toFixed(2)}
                         </button>
 
-                        <div style={{ display: 'flex', gap: '2rem', marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid var(--glass-border)' }}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--text-secondary)' }}>
-                                <Truck size={24} />
-                                <span style={{ fontSize: '0.9rem' }}>Fast Global <br />Shipping</span>
+                        <div style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem', paddingTop: '1.5rem', borderTop: '1px solid var(--glass-border)', flexWrap: 'wrap' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-secondary)' }}>
+                                <Truck size={18} />
+                                <span style={{ fontSize: '0.75rem' }}>Fast Global Shipping</span>
                             </div>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--text-secondary)' }}>
-                                <ShieldCheck size={24} />
-                                <span style={{ fontSize: '0.9rem' }}>Secure <br />Checkout</span>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-secondary)' }}>
+                                <ShieldCheck size={18} />
+                                <span style={{ fontSize: '0.75rem' }}>Secure Checkout</span>
                             </div>
                         </div>
 

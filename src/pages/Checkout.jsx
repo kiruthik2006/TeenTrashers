@@ -10,11 +10,11 @@ const Checkout = () => {
     return (
         <div style={{
             minHeight: '100vh',
-            padding: 'calc(var(--nav-height) + 2rem) 5% 5rem 5%',
+            padding: 'calc(var(--nav-height) + 2rem) 1rem 3rem 1rem',
             display: 'flex',
             justifyContent: 'center'
         }}>
-            <div className="container" style={{ maxWidth: '1000px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '3rem' }}>
+            <div className="container" style={{ maxWidth: '1000px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
 
                 {/* Checkout Form */}
                 <motion.div
@@ -22,25 +22,25 @@ const Checkout = () => {
                     animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
                     transition={{ duration: 0.6 }}
                 >
-                    <h2 className="text-heading" style={{ fontSize: '2rem', marginBottom: '2rem' }}>SHIPPING <span className="text-gradient">INFO</span></h2>
+                    <h2 className="text-heading" style={{ fontSize: '1.75rem', marginBottom: '1.5rem' }}>SHIPPING <span className="text-gradient">INFO</span></h2>
 
-                    <form className="glass-panel" style={{ padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                        <div style={{ display: 'flex', gap: '1rem' }}>
-                            <input type="text" placeholder="First Name" style={inputStyle} />
-                            <input type="text" placeholder="Last Name" style={inputStyle} />
+                    <form className="glass-panel" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                        <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                            <input type="text" placeholder="First Name" style={{ ...inputStyle, flex: '1 1 140px' }} />
+                            <input type="text" placeholder="Last Name" style={{ ...inputStyle, flex: '1 1 140px' }} />
                         </div>
                         <input type="text" placeholder="Address" style={inputStyle} />
                         <input type="text" placeholder="City" style={inputStyle} />
-                        <div style={{ display: 'flex', gap: '1rem' }}>
-                            <input type="text" placeholder="Country" style={inputStyle} />
-                            <input type="text" placeholder="Postal Code" style={inputStyle} />
+                        <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                            <input type="text" placeholder="Country" style={{ ...inputStyle, flex: '1 1 140px' }} />
+                            <input type="text" placeholder="Postal Code" style={{ ...inputStyle, flex: '1 1 140px' }} />
                         </div>
 
                         <h3 className="text-heading" style={{ marginTop: '1rem', borderBottom: '1px solid var(--glass-border)', paddingBottom: '0.5rem' }}>PAYMENT</h3>
                         <input type="text" placeholder="Card Number" style={inputStyle} />
-                        <div style={{ display: 'flex', gap: '1rem' }}>
-                            <input type="text" placeholder="MM/YY" style={inputStyle} />
-                            <input type="text" placeholder="CVC" style={inputStyle} />
+                        <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                            <input type="text" placeholder="MM/YY" style={{ ...inputStyle, flex: '1 1 140px' }} />
+                            <input type="text" placeholder="CVC" style={{ ...inputStyle, flex: '1 1 140px' }} />
                         </div>
 
                         <button type="button" className="btn-primary" style={{ marginTop: '1rem' }} onClick={() => {
@@ -58,15 +58,15 @@ const Checkout = () => {
                     animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
                     transition={{ duration: 0.6, delay: 0.2 }}
                 >
-                    <h2 className="text-heading" style={{ fontSize: '2rem', marginBottom: '2rem' }}>ORDER <span className="text-gradient">SUMMARY</span></h2>
+                    <h2 className="text-heading" style={{ fontSize: '1.75rem', marginBottom: '1.5rem' }}>ORDER <span className="text-gradient">SUMMARY</span></h2>
 
-                    <div className="glass-panel" style={{ padding: '2rem' }}>
+                    <div className="glass-panel" style={{ padding: '1.5rem' }}>
                         {cartItems.length === 0 ? (
                             <p style={{ color: 'var(--text-secondary)' }}>Your cart is empty.</p>
                         ) : (
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                                 {cartItems.map(item => (
-                                    <div key={item.id} className="flex-between" style={{ paddingBottom: '1rem', borderBottom: '1px solid var(--glass-border)' }}>
+                                    <div key={item.id} className="flex-between" style={{ paddingBottom: '1rem', borderBottom: '1px solid var(--glass-border)', flexWrap: 'wrap', gap: '0.5rem' }}>
                                         <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
                                             <img src={item.image} alt={item.name} style={{ width: '50px', height: '50px', borderRadius: '8px', objectFit: 'cover' }} />
                                             <div>

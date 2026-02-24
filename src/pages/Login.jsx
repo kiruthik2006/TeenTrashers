@@ -15,7 +15,7 @@ const Login = () => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: 'var(--nav-height) 5% 5rem 5%',
+            padding: 'var(--nav-height) 1rem 3rem 1rem',
             position: 'relative',
             overflow: 'hidden'
         }}>
@@ -27,16 +27,16 @@ const Login = () => {
                 style={{
                     width: '100%',
                     maxWidth: '450px',
-                    padding: '3rem 2.5rem',
+                    padding: '2rem 1.5rem',
                     position: 'relative',
                     overflow: 'hidden'
                 }}
             >
-                <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-                    <h2 className="text-heading text-gradient" style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>
+                <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+                    <h2 className="text-heading text-gradient" style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>
                         {isLogin ? 'ENTER THE VOID' : 'JOIN THE CREW'}
                     </h2>
-                    <p style={{ color: 'var(--text-secondary)' }}>
+                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
                         {isLogin ? 'Log in to access exclusive drops.' : 'Sign up for early access to our collections.'}
                     </p>
                 </div>

@@ -45,13 +45,13 @@ const Landing = () => {
             <div style={{ position: 'sticky', top: 0, height: '100vh', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
 
                 {/* DYNAMIC BACKGROUND LAYER */}
-                <motion.div style={{ position: 'absolute', top: '15%', left: 0, width: '200%', x: bg1X, opacity: bgOpacity, zIndex: 0, pointerEvents: 'none' }}>
-                    <h1 style={{ fontSize: '25vw', whiteSpace: 'nowrap', color: 'var(--text-primary)', margin: 0, fontWeight: 900, lineHeight: 0.8 }}>
+                <motion.div style={{ position: 'absolute', top: '15%', left: 0, width: '300%', x: bg1X, opacity: bgOpacity, zIndex: 0, pointerEvents: 'none' }}>
+                    <h1 style={{ fontSize: '20vw', whiteSpace: 'nowrap', color: 'var(--text-primary)', margin: 0, fontWeight: 900, lineHeight: 0.8 }}>
                         TEEN TRASHERS TEEN TRASHERS
                     </h1>
                 </motion.div>
-                <motion.div style={{ position: 'absolute', top: '55%', right: 0, width: '200%', x: bg2X, opacity: bgOpacity, zIndex: 0, pointerEvents: 'none' }}>
-                    <h1 style={{ fontSize: '25vw', whiteSpace: 'nowrap', color: 'transparent', WebkitTextStroke: '4px var(--text-primary)', margin: 0, fontWeight: 900, lineHeight: 0.8 }}>
+                <motion.div style={{ position: 'absolute', top: '55%', right: 0, width: '300%', x: bg2X, opacity: bgOpacity, zIndex: 0, pointerEvents: 'none' }}>
+                    <h1 style={{ fontSize: '20vw', whiteSpace: 'nowrap', color: 'transparent', WebkitTextStroke: '3px var(--text-primary)', margin: 0, fontWeight: 900, lineHeight: 0.8 }}>
                         URBAN CULTURE URBAN CULTURE
                     </h1>
                 </motion.div>
@@ -138,9 +138,9 @@ const Landing = () => {
                             window.scrollTo(0, 0);
                             navigate('/shop');
                         }}
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: '15px', padding: '16px 40px', fontSize: '1.2rem' }}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', padding: '14px 32px', fontSize: '1rem' }}
                     >
-                        ENTER THE SHOP <ArrowRight />
+                        ENTER THE SHOP <ArrowRight size={18} />
                     </button>
                 </motion.div>
 
